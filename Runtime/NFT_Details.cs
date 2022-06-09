@@ -96,7 +96,7 @@ namespace NFTPort
             }
 
         /// <summary>
-        /// Set Parameters to retrieve NFT From
+        /// Set Parameters to retrieve NFT From.  ≧◔◡◔≦ .
         /// </summary>
         /// <param name="contract_address"> as string.</param>
         /// <param name="token_id"> as int.</param>
@@ -123,7 +123,7 @@ namespace NFTPort
             }
 
             /// <summary>
-            /// Action on successful API Fetch.
+            /// Action on successful API Fetch. (*^∇^)ヾ(￣▽￣*)
             /// </summary>
             /// <param name="NFTs_OwnedByAnAccount_model.Root"> Use: .OnComplete(NFTs=> NFTsOfUser = NFTs) , where NFTsOfUser = NFTs_OwnedByAnAccount_model.Root;</param>
             /// <returns> NFTs_OwnedByAnAccount_model.Root </returns>
@@ -134,7 +134,7 @@ namespace NFTPort
             }
             
             /// <summary>
-            /// Action on Error
+            /// Action on Error (⊙.◎)
             /// </summary>
             /// <param name="UnityAction action"> string.</param>
             /// <returns> Information on Error as string text.</returns>
@@ -186,7 +186,7 @@ namespace NFTPort
                         if(OnErrorAction!=null)
                             OnErrorAction($"Null data. Response code: {request.responseCode}. Result {jsonResult}");
                         if(debugErrorLog)
-                            Debug.Log($"Null data. Response code: {request.responseCode}. Result {jsonResult}");
+                            Debug.Log($"(⊙.◎) Null data. Response code: {request.responseCode}. Result {jsonResult}");
                         if(afterError!=null)
                             afterError.Invoke();
                         //yield break;
