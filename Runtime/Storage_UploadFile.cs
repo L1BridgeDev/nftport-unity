@@ -141,16 +141,8 @@ namespace NFTPort
         public void Stop(bool destroy)
         {
             StopAllCoroutines();
-            if(request!=null)
-                request.Dispose();
-            if (destroy)
-            {
-                if (Application.isEditor)
-                    DestroyImmediate(gameObject);
-                else
-                    Destroy(this.gameObject);
-            }
             Debug.Log("File Upload Stopped");
+            End();
         }
 
         string BuildUrl()
@@ -167,6 +159,7 @@ namespace NFTPort
                     OnErrorAction("(~_^) ERROR! Can't locate the file to upload: " + path);
                 if (debugErrorLog)
                     Debug.Log("(~_^) ERROR! Can't locate the file to upload: " + path);
+                End();
             }
             else
             {
@@ -254,7 +247,14 @@ namespace NFTPort
                     Debug.Log("(̶◉͛‿◉̶) Upload Done" + " at :" + storageModel.ipfs_url);
             }
 
-            request.Dispose();
+         End();
+        }
+        
+        void End()
+        {
+            if (request != null)
+                request.Dispose();
+            StopAllCoroutines();
             if (destroyAtEnd)
             {
                 if (Application.isEditor)
