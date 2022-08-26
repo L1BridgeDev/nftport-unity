@@ -96,7 +96,7 @@ namespace NFTPort
         /// <param name="destroyAtEnd"> Optional bool parameter can set to false to avoid Spawned GameObject being destroyed after the Api process is complete. </param>
         public static Mint_Custom Initialize(bool destroyAtEnd = true)
         {
-            var _this = new GameObject("Product | Minting").AddComponent<Mint_Custom>();
+            var _this = new GameObject(PortConstants.FeatureName_Mint_Custom).AddComponent<Mint_Custom>();
             _this.destroyAtEnd = destroyAtEnd;
             _this.onEnable = false;
             _this.debugErrorLog = false;
@@ -187,7 +187,7 @@ namespace NFTPort
         IEnumerator CallAPIProcess(CustomNFT nft)
         {
              if(debugErrorLog)
-                 Debug.Log("Mint Started ⊂(▀¯▀⊂)   |  Custom");
+                 Debug.Log("Mint Started ⊂(▀¯▀⊂)   | Custom | " + _contract_address + "  on chain: " + _chain  );
              
              string json = JsonConvert.SerializeObject(
                 nft, 
